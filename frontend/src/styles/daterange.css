@@ -1,0 +1,769 @@
+/* Scoped styles for FineReport 10.0 AntDateRangePicker.
+ * Strictly prefixed to avoid any global CSS reset or conflict with FineReport widgets.
+ */
+
+.fr-ant-daterange-host {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  vertical-align: middle;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fr-adr-font-size, 14px);
+  line-height: normal;
+}
+
+.fr-ant-daterange-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--fr-adr-font-size, 14px);
+  line-height: normal;
+  color: var(--fr-adr-label-color, rgba(0, 0, 0, 0.88));
+  user-select: none;
+  cursor: default;
+}
+
+.fr-ant-daterange-label--outside {
+  margin-right: var(--fr-adr-gap, 8px);
+  max-width: 45%;
+  min-width: 0;
+}
+
+.fr-ant-daterange-label-text {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: normal;
+}
+
+.fr-ant-daterange-label--inside {
+  padding-right: var(--fr-adr-gap, 8px);
+  color: var(--fr-adr-inside-label-color, rgba(0, 0, 0, 0.65));
+  max-width: 50%;
+  min-width: 0;
+}
+
+.fr-ant-daterange-prefix {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin-right: var(--fr-adr-gap, 8px);
+  color: var(--fr-adr-left-icon-color, #8c8c8c);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fr-ant-daterange-prefix svg {
+  width: var(--fr-adr-icon-size, 14px);
+  height: var(--fr-adr-icon-size, 14px);
+  display: block;
+}
+
+.fr-ant-daterange-label--disabled {
+  color: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+}
+
+.fr-ant-daterange-picker-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.fr-ant-daterange-picker-box--unified,
+.fr-ant-daterange-picker-box--inside-label {
+  min-height: 0;
+  padding: 0 0 0 var(--fr-adr-pad-x, 11px);
+  border-radius: var(--fr-adr-border-radius, 6px);
+  border-style: var(--fr-adr-border-style, solid);
+  border-width: var(--fr-adr-border-width, 1px);
+  border-color: var(--fr-adr-border-color, #d9d9d9);
+  background-color: var(--fr-adr-bg-color, #ffffff);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fr-ant-daterange-picker-box--unified:hover:not(.fr-ant-daterange-picker-box--disabled),
+.fr-ant-daterange-picker-box--inside-label:hover:not(.fr-ant-daterange-picker-box--disabled) {
+  border-color: var(--fr-adr-hover-border-color, #4096ff);
+}
+
+.fr-ant-daterange-picker-box--unified.fr-ant-daterange-picker-box--focused:not(
+    .fr-ant-daterange-picker-box--disabled
+  ),
+.fr-ant-daterange-picker-box--unified:focus-within:not(
+    .fr-ant-daterange-picker-box--disabled
+  ),
+.fr-ant-daterange-picker-box--inside-label.fr-ant-daterange-picker-box--focused:not(
+    .fr-ant-daterange-picker-box--disabled
+  ),
+.fr-ant-daterange-picker-box--inside-label:focus-within:not(
+    .fr-ant-daterange-picker-box--disabled
+  ) {
+  border-color: var(--fr-adr-focus-border-color, #1677ff);
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.12);
+}
+
+.fr-ant-daterange-picker-box--unified.fr-ant-daterange-picker-box--error,
+.fr-ant-daterange-picker-box--inside-label.fr-ant-daterange-picker-box--error {
+  border-color: #ff4d4f !important;
+}
+
+.fr-ant-daterange-picker-box--unified.fr-ant-daterange-picker-box--disabled,
+.fr-ant-daterange-picker-box--inside-label.fr-ant-daterange-picker-box--disabled {
+  background-color: rgba(0, 0, 0, 0.04);
+  cursor: not-allowed;
+}
+
+.fr-ant-daterange-host *,
+.fr-ant-daterange-portal * {
+  box-sizing: border-box;
+}
+
+.fr-ant-daterange-host--fit {
+  width: 100%;
+  height: 100%;
+}
+
+.fr-ant-daterange-host--fixed {
+  width: 320px;
+  max-width: 100%;
+  height: 32px;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: var(--fr-adr-pad-x, 11px);
+  padding-right: var(--fr-adr-pad-x, 11px);
+  border-radius: var(--fr-adr-border-radius, 6px);
+  border-style: var(--fr-adr-border-style, solid);
+  border-width: var(--fr-adr-border-width, 1px);
+  border-color: var(--fr-adr-border-color, #d9d9d9);
+  font-family: inherit;
+  font-size: var(--fr-adr-font-size, 14px);
+  line-height: normal;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--fr-adr-bg-color, #ffffff);
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker:hover:not(.fr-ant-picker-disabled) {
+  border-color: var(--fr-adr-hover-border-color, #4096ff);
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker-focused {
+  border-color: var(--fr-adr-focus-border-color, #1677ff);
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.12);
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-range-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--fr-adr-sep-pad-x, 8px);
+  line-height: normal;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 100%;
+  line-height: normal;
+  vertical-align: middle;
+}
+
+.fr-ant-daterange-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fr-adr-sep-font-size, 13px);
+  line-height: normal;
+  color: var(--fr-adr-separator-color, #8c8c8c);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-suffix {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  line-height: normal;
+}
+
+.fr-ant-daterange-suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fr-adr-icon-color, #8c8c8c);
+  line-height: 1;
+}
+
+.fr-ant-daterange-suffix svg {
+  width: var(--fr-adr-icon-size, 14px);
+  height: var(--fr-adr-icon-size, 14px);
+  display: block;
+}
+
+.fr-ant-daterange-suffix img {
+  width: var(--fr-adr-icon-size, 14px);
+  height: var(--fr-adr-icon-size, 14px);
+  object-fit: contain;
+  display: block;
+}
+
+.fr-ant-daterange-host.fr-ant-daterange-host--no-icon
+  .fr-ant-daterange-picker-box
+  .fr-ant-picker
+  .fr-ant-picker-suffix {
+  display: none;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker-status-error {
+  border-color: #ff4d4f !important;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-input {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-input > input {
+  height: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--fr-adr-font-size, 14px);
+  font-weight: var(--fr-adr-font-weight, 400);
+  font-variant-numeric: tabular-nums;
+  line-height: normal;
+  vertical-align: middle;
+  color: var(--fr-adr-text-color, rgba(0, 0, 0, 0.88));
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker .fr-ant-picker-input > input::placeholder {
+  color: var(--fr-adr-text-color, #262626);
+  opacity: 0.45;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box .fr-ant-picker-disabled {
+  background-color: rgba(0, 0, 0, 0.04);
+  cursor: not-allowed;
+}
+
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--unified .fr-ant-picker,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--unified .fr-ant-picker-focused,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--unified .fr-ant-picker-disabled,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--unified .fr-ant-picker-status-error,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--inside-label .fr-ant-picker,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--inside-label .fr-ant-picker-focused,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--inside-label .fr-ant-picker-disabled,
+.fr-ant-daterange-host .fr-ant-daterange-picker-box--inside-label .fr-ant-picker-status-error {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.fr-ant-daterange-host
+  .fr-ant-daterange-picker-box
+  .fr-ant-picker.fr-ant-picker-range
+  .fr-ant-picker-active-bar {
+  background-color: var(--fr-adr-focus-border-color, #1677ff);
+}
+
+.fr-ant-daterange-host
+  .fr-ant-daterange-picker-box--unified
+  .fr-ant-picker.fr-ant-picker-range
+  .fr-ant-picker-active-bar,
+.fr-ant-daterange-host
+  .fr-ant-daterange-picker-box--inside-label
+  .fr-ant-picker.fr-ant-picker-range
+  .fr-ant-picker-active-bar {
+  margin-left: 0;
+  bottom: calc(0px - var(--fr-adr-border-width, 1px));
+}
+
+.fr-ant-daterange-error-tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 100000;
+  max-width: 360px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #cf1322;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+@media (max-width: 376px) {
+  .fr-ant-daterange-error-tip {
+    max-width: calc(100vw - 16px);
+  }
+}
+
+.fr-ant-daterange-error-tip--right {
+  left: auto;
+  right: 0;
+}
+
+/* Dedicated body-level portal to prevent clipping inside FR ParameterPane, Tabs, or scaled Absolute Canvas */
+.fr-ant-daterange-portal {
+  position: static;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown {
+  z-index: 99999 !important;
+  font-size: var(--fr-adr-popup-font-size, 14px);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-panel-container {
+  max-width: var(--fr-adr-popup-max-width, calc(100vw - 16px));
+  max-height: var(--fr-adr-popup-max-height, calc(100vh - 16px));
+  overflow: auto;
+  background-color: var(--fr-adr-popup-bg, #ffffff);
+  border-style: solid;
+  border-width: var(--fr-adr-popup-border-width, 1px);
+  border-color: var(--fr-adr-popup-border-color, #f0f0f0);
+  border-radius: var(--fr-adr-popup-radius, 8px);
+  box-shadow: var(
+    --fr-adr-popup-shadow,
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05)
+  );
+  color: var(--fr-adr-popup-text, #262626);
+  font-size: var(--fr-adr-popup-font-size, 14px);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--scaled
+  .fr-ant-picker-panel-container {
+  transform: scale(var(--fr-adr-popup-scale, 1));
+  transform-origin: top left;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--no-arrow
+  .fr-ant-picker-range-arrow {
+  display: none;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--no-arrow
+  .fr-ant-picker-panel-container {
+  margin-left: 0 !important;
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-range-arrow::before {
+  background: var(--fr-adr-popup-bg, #ffffff);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-panel {
+  background: transparent;
+  border-color: var(--fr-adr-popup-divider, #f0f0f0);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header {
+  background-color: var(--fr-adr-popup-header-bg, transparent);
+  color: var(--fr-adr-popup-header-text, #262626);
+  border-bottom-color: var(--fr-adr-popup-divider, #f0f0f0);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header-view,
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header-view button {
+  color: var(--fr-adr-popup-header-text, #262626);
+  font-size: var(--fr-adr-popup-font-size, 14px);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header > button {
+  color: var(--fr-adr-popup-muted-text, #8c8c8c);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header > button:hover,
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-header-view button:hover {
+  color: var(--fr-adr-popup-selected-bg, #1677ff);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-content th {
+  color: var(--fr-adr-popup-muted-text, #8c8c8c);
+  font-size: var(--fr-adr-popup-font-size, 14px);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-cell {
+  color: var(--fr-adr-popup-muted-text, #8c8c8c);
+  font-size: var(--fr-adr-popup-font-size, 14px);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-cell-in-view {
+  color: var(--fr-adr-popup-text, #262626);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view:not(.fr-ant-picker-cell-disabled) {
+  color: var(--fr-adr-popup-available-text, var(--fr-adr-popup-text, #262626));
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view:not(.fr-ant-picker-cell-disabled)
+  .fr-ant-picker-cell-inner {
+  background-color: var(--fr-adr-popup-available-bg, transparent);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-cell-disabled,
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-cell-in-view.fr-ant-picker-cell-disabled {
+  color: var(--fr-adr-popup-disabled-text, var(--fr-adr-popup-muted-text, #8c8c8c));
+  opacity: var(--fr-adr-popup-disabled-opacity, 0.42);
+  font-weight: 400;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-disabled
+  .fr-ant-picker-cell-inner {
+  background-color: transparent;
+  color: var(--fr-adr-popup-disabled-text, var(--fr-adr-popup-muted-text, #8c8c8c));
+  font-weight: 400;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-in-range
+  .fr-ant-picker-cell-inner {
+  background-color: transparent;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--bold-available
+  .fr-ant-picker-cell-in-view:not(.fr-ant-picker-cell-disabled)
+  .fr-ant-picker-cell-inner {
+  font-weight: 700;
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-cell .fr-ant-picker-cell-inner {
+  border-radius: var(--fr-adr-popup-cell-radius, 4px);
+  min-height: var(--fr-adr-popup-cell-height, 24px);
+  line-height: var(--fr-adr-popup-cell-height, 24px);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-today
+  .fr-ant-picker-cell-inner::before {
+  border-color: var(--fr-adr-popup-today-border, #1677ff);
+  border-radius: var(--fr-adr-popup-cell-radius, 4px);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell:hover:not(.fr-ant-picker-cell-selected):not(.fr-ant-picker-cell-range-start):not(
+    .fr-ant-picker-cell-range-end
+  ):not(.fr-ant-picker-cell-disabled)
+  .fr-ant-picker-cell-inner {
+  background-color: var(--fr-adr-popup-hover-bg, #f5f5f5);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-in-range::before,
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-range-start:not(.fr-ant-picker-cell-range-start-single)::before,
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-range-end:not(.fr-ant-picker-cell-range-end-single)::before {
+  background-color: var(--fr-adr-popup-in-range-bg, #e6f4ff);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-selected
+  .fr-ant-picker-cell-inner,
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-range-start
+  .fr-ant-picker-cell-inner,
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-cell-in-view.fr-ant-picker-cell-range-end
+  .fr-ant-picker-cell-inner {
+  background-color: var(--fr-adr-popup-selected-bg, #1677ff);
+  color: var(--fr-adr-popup-selected-text, #ffffff);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-footer {
+  border-top-color: var(--fr-adr-popup-divider, #f0f0f0);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-today-btn,
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-now-btn {
+  color: var(--fr-adr-popup-selected-bg, #1677ff);
+}
+
+.fr-ant-daterange-portal .fr-ant-picker-dropdown .fr-ant-picker-time-panel-column {
+  border-left-color: var(--fr-adr-popup-divider, #f0f0f0);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-time-panel-column
+  > li.fr-ant-picker-time-panel-cell
+  .fr-ant-picker-time-panel-cell-inner {
+  color: var(--fr-adr-popup-text, #262626);
+  border-radius: var(--fr-adr-popup-cell-radius, 4px);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-time-panel-column
+  > li.fr-ant-picker-time-panel-cell:hover
+  .fr-ant-picker-time-panel-cell-inner {
+  background-color: var(--fr-adr-popup-hover-bg, #f5f5f5);
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown
+  .fr-ant-picker-time-panel-column
+  > li.fr-ant-picker-time-panel-cell-selected
+  .fr-ant-picker-time-panel-cell-inner {
+  background-color: var(--fr-adr-popup-in-range-bg, #e6f4ff);
+  color: var(--fr-adr-popup-selected-bg, #1677ff);
+}
+
+.fr-ant-daterange-panel-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: transparent;
+  border-radius: inherit;
+}
+
+.fr-ant-daterange-presets-shell {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--fr-adr-popup-preset-width, 112px);
+  min-width: 80px;
+}
+
+.fr-ant-daterange-presets {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: auto;
+  padding: 8px 6px;
+  border-right: 1px solid var(--fr-adr-popup-divider, rgba(5, 5, 5, 0.06));
+  background-color: var(--fr-adr-popup-preset-bg, #ffffff);
+  border-radius: var(--fr-adr-popup-radius, 8px) 0 0 var(--fr-adr-popup-radius, 8px);
+}
+
+.fr-ant-daterange-preset-btn {
+  display: block;
+  width: 100%;
+  padding: 5px 10px;
+  margin: 1px 0;
+  border: 0;
+  border-radius: var(--fr-adr-popup-cell-radius, 4px);
+  background: transparent;
+  color: var(--fr-adr-popup-preset-text, rgba(0, 0, 0, 0.88));
+  font-size: calc(var(--fr-adr-popup-font-size, 14px) - 1px);
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr-ant-daterange-dropdown--custom-font .fr-ant-daterange-preset-btn {
+  flex-shrink: 0;
+  font-size: var(--fr-adr-popup-font-size);
+  line-height: 1.4;
+}
+
+.fr-ant-daterange-dropdown--custom-font .fr-ant-picker-ok button {
+  height: auto;
+  min-height: 1.5em;
+  line-height: 1.4;
+}
+
+.fr-ant-daterange-preset-btn:hover:not(:disabled) {
+  background-color: var(--fr-adr-popup-preset-active-bg, #e6f4ff);
+  color: var(--fr-adr-popup-preset-active-text, #1677ff);
+}
+
+.fr-ant-daterange-preset-btn--active:not(:disabled) {
+  background-color: var(--fr-adr-popup-preset-active-bg, #e6f4ff);
+  color: var(--fr-adr-popup-preset-active-text, #1677ff);
+  font-weight: 500;
+}
+
+.fr-ant-daterange-preset-btn:disabled {
+  color: var(--fr-adr-popup-muted-text, rgba(0, 0, 0, 0.25));
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.fr-ant-daterange-calendar-slot {
+  display: flex;
+  min-width: 0;
+}
+
+.fr-ant-daterange-calendar-slot > .fr-ant-picker-panel-container {
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Narrow-viewport responsive layout: stack presets as horizontal bar on top */
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-presets
+  .fr-ant-daterange-panel-wrapper {
+  flex-direction: column;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-presets
+  .fr-ant-daterange-presets-shell {
+  width: 100%;
+  min-width: 0;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-presets
+  .fr-ant-daterange-presets {
+  position: static;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 8px;
+  border-right: 0;
+  border-bottom: 1px solid var(--fr-adr-popup-divider, rgba(5, 5, 5, 0.06));
+  border-radius: var(--fr-adr-popup-radius, 8px) var(--fr-adr-popup-radius, 8px) 0 0;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-presets
+  .fr-ant-daterange-preset-btn {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0 2px;
+  padding: 4px 10px;
+}
+
+/* Ultra-narrow viewport responsive layout: stack dual calendar panels vertically */
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-panels
+  .fr-ant-picker-range-wrapper {
+  min-width: 0 !important;
+}
+
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--stacked-panels
+  .fr-ant-picker-panels {
+  flex-direction: column;
+}
+
+@media (max-width: 720px) {
+  .fr-ant-daterange-portal .fr-ant-daterange-panel-wrapper {
+    flex-direction: column;
+  }
+
+  .fr-ant-daterange-portal .fr-ant-daterange-presets-shell {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fr-ant-daterange-portal .fr-ant-daterange-presets {
+    position: static;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--fr-adr-popup-divider, rgba(5, 5, 5, 0.06));
+    border-radius: var(--fr-adr-popup-radius, 8px) var(--fr-adr-popup-radius, 8px) 0 0;
+  }
+
+  .fr-ant-daterange-portal .fr-ant-daterange-preset-btn {
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0 2px;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-width: 580px) {
+  .fr-ant-daterange-portal .fr-ant-picker-panels {
+    flex-direction: column;
+  }
+}
+
+/* Subtle feedback while dynamically fetching allowedDates for a newly displayed year */
+.fr-ant-daterange-portal
+  .fr-ant-picker-dropdown.fr-ant-daterange-dropdown--loading
+  .fr-ant-picker-body {
+  opacity: 0.6;
+  cursor: progress;
+  transition: opacity 0.15s ease;
+}

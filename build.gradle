@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.fr.plugin.daterange'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-implicit:none', '-proc:none']
+}
+
+def frHome = System.getenv('FR_HOME') ?: '/Applications/FineReport'
+def localLibDir = file('lib')
+
+dependencies {
+    if (localLibDir.exists() && localLibDir.listFiles()?.any { it.name.endsWith('.jar') }) {
+        compileOnly fileTree(dir: 'lib', include: ['*.jar'])
+    } else {
+        compileOnly fileTree(dir: "${frHome}/lib", include: ['fine-*.jar'])
+        compileOnly fileTree(dir: "${frHome}/webapps/webroot/WEB-INF/lib", include: ['fine-*.jar'])
+    }
+    compileOnly fileTree(dir: "${frHome}/server/lib", include: ['servlet-api*.jar'])
+}
+
+jar {
+    archiveFileName = "fr-plugin-ant-date-range-picker-${version}.jar"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+task buildFrontend(type: Exec) {
+    workingDir file('frontend')
+    commandLine 'npm', 'run', 'build'
+}
+
+task packagePlugin(type: Zip, dependsOn: [buildFrontend, jar]) {
+    archiveFileName = "AntDateRangePicker-${version}.zip"
+    destinationDirectory = file('dist')
+    from('plugin.xml')
+    from(jar.archiveFile)
+}
